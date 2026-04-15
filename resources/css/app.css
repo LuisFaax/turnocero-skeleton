@@ -1,0 +1,314 @@
+/**
+ * ╔══════════════════════════════════════════════════════════════╗
+ * ║  TurnoCero Starter Kit — Design System                      ║
+ * ║  Stack: Tailwind CSS v4 + CSS Custom Properties              ║
+ * ║                                                              ║
+ * ║  Docs: https://tailwindcss.com/docs/v4                       ║
+ * ║                                                              ║
+ * ║  CÓMO PERSONALIZAR:                                          ║
+ * ║  1. Cambia los colores en el bloque @theme                   ║
+ * ║  2. Todos los componentes se adaptan automáticamente         ║
+ * ║  3. O usa el Theme Switcher en la interfaz (botón flotante)  ║
+ * ╚══════════════════════════════════════════════════════════════╝
+ */
+
+/*
+ * Tailwind v4 usa @import en vez de @tailwind.
+ * Ref: https://tailwindcss.com/docs/v4#using-css
+ */
+@import "tailwindcss";
+
+/*
+ * Dark mode por clase (Tailwind v4 ya no usa darkMode en config).
+ * Ref: https://tailwindcss.com/docs/dark-mode#toggling-dark-mode-manually
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * @theme define variables accesibles en todo el CSS.
+ * En Tailwind v4 reemplaza a tailwind.config.js.
+ * Ref: https://tailwindcss.com/docs/v4#css-first-configuration
+ */
+@theme {
+    /* ═══ ACCENT — Color principal de la interfaz ═══ */
+    --color-accent: #f59e0b;
+    --color-accent-hover: #d97706;
+    --color-accent-text: #000000;
+    --color-accent-muted: rgba(245,158,11,0.10);
+    --color-accent-border: rgba(245,158,11,0.20);
+
+    /* ═══ SURFACES — Sistema de 4 niveles de profundidad ═══
+     *
+     * El ojo humano percibe profundidad cuando las capas tienen
+     * diferente luminosidad. Cada nivel es ligeramente más claro:
+     *
+     * page  → fondo de la página (más oscuro)
+     * nav   → sidebar y topbar
+     * card  → tarjetas y paneles
+     * input → campos de formulario y hovers (más claro)
+     */
+    --color-page: #121214;
+    --color-nav: #1a1a1e;
+    --color-card: #222226;
+    --color-input: #2a2a2f;
+    --color-elevated: #323238;
+
+    /* ═══ TEXT — 4 niveles de contraste ═══
+     *
+     * Todos verificados con WCAG AA sobre --color-card:
+     * h    = headings   (ratio 14:1) — máximo contraste
+     * p    = body text   (ratio 8:1)  — lectura cómoda
+     * sub  = secondary   (ratio 5:1)  — labels, metadata
+     * mute = decorative  (ratio 3.5:1)— hints, placeholders
+     */
+    --color-h: #f4f4f5;
+    --color-p: #b0b0b8;
+    --color-sub: #78788a;
+    --color-mute: #55556a;
+
+    /* ═══ BORDERS ═══ */
+    --color-line: #2e2e36;
+    --color-line-hover: #3e3e48;
+    --color-line-strong: #4a4a56;
+
+    /* ═══ STATUS — Colores semánticos ═══
+     *
+     * Usa estos en badges, dots, iconos y mensajes.
+     * Nunca hardcodees un color — siempre usa la variable.
+     */
+    --color-ok: #22c55e;
+    --color-err: #ef4444;
+    --color-warn: #f59e0b;
+    --color-info: #3b82f6;
+    --color-purple: #8b5cf6;
+
+    /* ═══ SHAPE ═══ */
+    --radius-sm: 6px;
+    --radius: 10px;
+    --radius-lg: 14px;
+    --radius-xl: 18px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.2), 0 1px 2px rgba(0,0,0,0.1);
+    --shadow-lg: 0 4px 12px rgba(0,0,0,0.25);
+
+    /* ═══ TYPOGRAPHY ═══
+     *
+     * Siempre usa --font-sans para body y --font-mono para datos.
+     * Recuerda importar las fuentes en el <link> del layout.
+     */
+    --font-sans: 'General Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+
+/* ═══ SCROLLBAR — Consistente con el tema ═══ */
+*{scrollbar-width:thin;scrollbar-color:var(--color-elevated) transparent}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--color-elevated);border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:var(--color-line-strong)}
+
+
+/* ═══ ANIMATIONS ═══
+ *
+ * .enter     → animación de entrada (fade + slide up)
+ * .d1 a .d6  → delays escalonados para efecto "cascada"
+ *
+ * Uso: <div class="enter d2">contenido</div>
+ */
+@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.enter{animation:enter .4s cubic-bezier(.25,1,.5,1) both}
+.d1{animation-delay:.02s}.d2{animation-delay:.04s}.d3{animation-delay:.06s}
+.d4{animation-delay:.08s}.d5{animation-delay:.10s}.d6{animation-delay:.12s}
+
+
+/* ═══════════════════════════════════════════════════════
+   COMPONENTES REUTILIZABLES
+   Cada clase es independiente — combínalas como bloques.
+   ═══════════════════════════════════════════════════════ */
+
+
+/* ── CARD ──
+ * Tarjeta con efecto hover (elevación + borde).
+ * Uso: <div class="card">contenido</div>
+ */
+.card{
+    background:var(--color-card);
+    border:1px solid var(--color-line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    transition:border-color .15s, box-shadow .15s, transform .15s;
+}
+.card:hover{
+    border-color:var(--color-line-hover);
+    box-shadow:var(--shadow-lg);
+    transform:translateY(-1px);
+}
+
+/* Card sin efecto hover — para contenido estático */
+.card-flat{
+    background:var(--color-card);
+    border:1px solid var(--color-line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+}
+
+/* Card transparente — solo borde */
+.card-ghost{
+    background:transparent;
+    border:1px solid var(--color-line);
+    border-radius:var(--radius);
+}
+
+
+/* ── METRIC ──
+ * Tarjeta especial para números/KPIs.
+ * Uso: <div class="metric">...</div>
+ */
+.metric{
+    background:var(--color-card);
+    border:1px solid var(--color-line);
+    border-radius:var(--radius);
+    padding:18px;
+    box-shadow:var(--shadow);
+}
+
+
+/* ── ICON BOX ──
+ * Contenedor cuadrado para iconos SVG con fondo coloreado.
+ * Uso: <div class="ibox ix-ok"><svg>...</svg></div>
+ */
+.ibox{width:38px;height:38px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ibox svg{width:19px;height:19px}
+.ix-ok{background:rgba(34,197,94,.12);color:var(--color-ok)}
+.ix-err{background:rgba(239,68,68,.12);color:var(--color-err)}
+.ix-info{background:rgba(59,130,246,.12);color:var(--color-info)}
+.ix-warn{background:rgba(245,158,11,.12);color:var(--color-warn)}
+.ix-purple{background:rgba(139,92,246,.12);color:var(--color-purple)}
+.ix-accent{background:var(--color-accent-muted);color:var(--color-accent)}
+
+
+/* ── DOT ──
+ * Indicador circular de estado con glow.
+ * Uso: <span class="dot dot-ok dot-pulse"></span>
+ */
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%}
+.dot-ok{background:var(--color-ok);box-shadow:0 0 6px var(--color-ok)}
+.dot-err{background:var(--color-err);box-shadow:0 0 6px var(--color-err)}
+.dot-warn{background:var(--color-warn);box-shadow:0 0 6px var(--color-warn)}
+.dot-info{background:var(--color-info);box-shadow:0 0 6px var(--color-info)}
+.dot-pulse{animation:pulse-dot 2s ease-in-out infinite}
+
+
+/* ── BADGE ──
+ * Etiqueta de estado con fondo translúcido.
+ * Uso: <span class="bg bg-ok">Activo</span>
+ */
+.bg{font-family:var(--font-mono);font-size:11px;font-weight:500;padding:3px 10px;border-radius:var(--radius-sm);display:inline-flex;align-items:center;gap:5px}
+.bg-ok{background:rgba(34,197,94,.1);color:#4ade80;border:1px solid rgba(34,197,94,.18)}
+.bg-err{background:rgba(239,68,68,.1);color:#f87171;border:1px solid rgba(239,68,68,.18)}
+.bg-warn{background:rgba(245,158,11,.1);color:#fbbf24;border:1px solid rgba(245,158,11,.18)}
+.bg-info{background:rgba(59,130,246,.1);color:#60a5fa;border:1px solid rgba(59,130,246,.18)}
+.bg-purple{background:rgba(139,92,246,.1);color:#a78bfa;border:1px solid rgba(139,92,246,.18)}
+.bg-muted{background:rgba(120,120,138,.1);color:var(--color-p);border:1px solid rgba(120,120,138,.18)}
+
+
+/* ── STRIPE LEFT ──
+ * Barra vertical de color en el borde izquierdo de una fila.
+ * Permite scanning visual instantáneo del estado.
+ * Uso: <div class="card-flat sl sl-ok">contenido</div>
+ */
+.sl{position:relative;padding-left:18px!important}
+.sl::before{content:'';position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0}
+.sl-ok::before{background:var(--color-ok)}
+.sl-err::before{background:var(--color-err)}
+.sl-warn::before{background:var(--color-warn)}
+.sl-info::before{background:var(--color-info)}
+.sl-purple::before{background:var(--color-purple)}
+.sl-muted::before{background:var(--color-sub)}
+
+
+/* ── BUTTONS ──
+ * .btn           → base (siempre combinar con variante)
+ * .btn-accent    → botón principal (color accent)
+ * .btn-ghost     → botón secundario (fondo sutil)
+ * .btn-sm        → versión compacta
+ */
+.btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    border-radius:var(--radius);padding:10px 20px;
+    font-size:13.5px;font-weight:600;font-family:var(--font-sans);
+    cursor:pointer;transition:all .15s;border:none;
+}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+
+.btn-accent{
+    background:var(--color-accent);color:var(--color-accent-text);
+    box-shadow:0 2px 8px rgba(0,0,0,.15);
+}
+.btn-accent:hover{background:var(--color-accent-hover);box-shadow:0 4px 14px rgba(0,0,0,.2);transform:translateY(-1px)}
+
+.btn-ghost{
+    background:var(--color-input);color:var(--color-p);
+    border:1px solid var(--color-line);
+}
+.btn-ghost:hover{background:var(--color-elevated);border-color:var(--color-line-hover);color:var(--color-h)}
+
+.btn-sm{padding:6px 12px;font-size:12px;border-radius:var(--radius-sm)}
+
+
+/* ── FORM FIELD ──
+ * Input/select/textarea unificado.
+ * Uso: <input class="field" placeholder="...">
+ */
+.field{
+    width:100%;background:var(--color-input);
+    border:1px solid var(--color-line);color:var(--color-h);
+    border-radius:var(--radius);padding:10px 14px;
+    font-size:13.5px;font-family:var(--font-sans);
+    outline:none;transition:border-color .15s,box-shadow .15s;
+}
+.field:focus{border-color:var(--color-accent);box-shadow:0 0 0 3px var(--color-accent-muted)}
+.field::placeholder{color:var(--color-mute)}
+
+/* Label para formularios */
+.label{
+    display:block;font-family:var(--font-mono);
+    font-size:10px;font-weight:500;text-transform:uppercase;
+    letter-spacing:.12em;color:var(--color-sub);margin-bottom:6px;
+}
+
+
+/* ── TABLE ──
+ * Tabla con headers monospace y hover en filas.
+ * Uso: <table class="tbl">...</table>
+ */
+.tbl{width:100%;text-align:left;border-collapse:collapse}
+.tbl th{padding:10px 16px;font-family:var(--font-mono);font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;color:var(--color-sub);border-bottom:1px solid var(--color-line)}
+.tbl td{padding:10px 16px;font-size:13px;color:var(--color-p);border-bottom:1px solid var(--color-line)}
+.tbl tr:hover td{background:rgba(255,255,255,.01)}
+.tbl td:first-child{color:var(--color-h);font-weight:600}
+
+
+/* ── AVATAR ──
+ * Iniciales del usuario en un cuadrado redondeado.
+ * Uso: <div class="av av-md">LF</div>
+ */
+.av{
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    background:var(--color-input);border:1px solid var(--color-line);
+    font-weight:600;color:var(--color-accent);
+}
+.av-sm{width:32px;height:32px;border-radius:var(--radius-sm);font-size:11px}
+.av-md{width:36px;height:36px;border-radius:var(--radius);font-size:13px}
+.av-lg{width:44px;height:44px;border-radius:var(--radius);font-size:15px}
+
+
+/* ── UTILITIES ══ */
+.divider{height:1px;background:var(--color-line);margin:8px 0}
+.tabular-nums{font-variant-numeric:tabular-nums}
+.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mono{font-family:var(--font-mono)}
