@@ -38,3 +38,21 @@ Este repositorio sirve como punto de partida para alumnos que deseen experimenta
    ```bash
    git clone https://github.com/LuisFaax/turnocero-skeleton.git
    cd turnocero-skeleton
+
+2. **Instalar dependencias**
+   composer install
+   npm install
+
+3. **Configurar variables de entorno**
+   cp .env.example .env
+
+4. **Generar la APP_KEY**
+   php artisan key:generate
+
+5. **Migrar base de datos (opcional)**
+   php artisan migrate
+
+6. **Levantar servidor local**
+   php artisan serve
+
+
